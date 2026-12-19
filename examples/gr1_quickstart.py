@@ -78,6 +78,8 @@ def main() -> None:
         }
     )
     assert implementation.refines(specification)
+    # With no request, the specification permits a grant but the implementation forbids it.
+    assert not specification.refines(implementation)
     print("Refinement certificate: implementation refines specification")
 
     monitoring = GR1IoContract.from_dict(
