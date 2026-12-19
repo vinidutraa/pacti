@@ -149,7 +149,13 @@ implementation = GR1IoContract.from_dict({
 })
 
 assert implementation.refines(specification)
+assert not specification.refines(implementation)
 ```
+
+To see why the reverse direction fails here, consider a trace where
+`request` stays false and `grant` stays true. It satisfies `request -> grant`
+at every step and violates `grant = request` at every step. The trace itself
+shows the difference independently of the search result.
 
 `True` is a sound finite-certificate result. `False` does not always establish
 semantic non-refinement: either refinement is false or the implemented finite
